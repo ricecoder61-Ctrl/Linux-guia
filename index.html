@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Distros Linux: Encuentra la tuya</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@300;400;500;700&family=Source+Code+Pro:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3700ff; /* Azul Ubuntu/Dev */
+            --secondary: #13e000; /* Naranja KDE/Arch */
+            --dark: #111111;
+            --light: #000000;
+            --gray: #ffffff;
+            --success: #ff0000; /* Verde */
+            --warning: #fffb00; /* Ámbar */
+            --shadow: 0 4px 12px rgb(255, 255, 255);
+            --border-radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Ubuntu', sans-serif;
+            line-height: 1.7;
+            color: var(--dark);
+            background-color: var(--light);
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* HEADER Y TÍTULOS */
+        header {
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--primary), #ff0000);
+            color: rgb(255, 255, 255);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            font-weight: 300;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin: 3rem 0 1.5rem 0;
+            padding-bottom: 0.7rem;
+            border-bottom: 3px solid var(--primary);
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2 i {
+            color: var(--primary);
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin: 2rem 0 1rem 0;
+        }
+
+        h4 {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-top: 1.5rem;
+            font-weight: 500;
+        }
+
+        /* SECCIONES Y TARJETAS */
+        .distro-section {
+            background: rgb(73, 73, 73);
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            border-left: 5px solid var(--primary);
+        }
+
+        .distro-section:hover {
+            transform: translateY(-5px);
+        }
+
+        .distro-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+            gap: 15px;
+            margin: 1.5rem 0;
+        }
+
+        .distro-item {
+            padding: 15px;
+            background: #757575;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+        }
+
+        .distro-item:hover {
+            background: #838383;
+            transform: translateX(5px);
+        }
+
+        .distro-item i {
+            color: var(--gray);
+        }
+
+        /* ETIQUETAS DE CATEGORÍA */
+        .category-tag {
+            display: inline-block;
+            padding: 5px 15px;
+            background: var(--primary);
+            color: rgb(255, 255, 255);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .tag-security { background: var(--success); }
+        .tag-beginner { background: #0d00ff; } /* Índigo */
+        .tag-advanced { background: var(--secondary); }
+        .tag-gaming { background: #00194e; } /* Púrpura */
+
+        /* CONTENIDO DE TEXTO */
+        p, ul {
+            margin-bottom: 1.2rem;
+            color: #ffffff;
+        }
+
+        ul {
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(to right, #707070, #727272);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            margin: 2rem 0;
+            border-left: 5px solid var(--warning);
+            font-family: 'Source Code Pro', monospace;
+            font-size: 0.95rem;
+        }
+
+        .author-note {
+            font-style: italic;
+            color: var(--gray);
+            border-left: 3px solid var(--gray);
+            padding-left: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        /* FOOTER Y LLAMADA A LA ACCIÓN */
+        footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-top: 3rem;
+            background-color: var(--dark);
+            color: rgb(255, 255, 255);
+            border-radius: var(--border-radius);
+        }
+
+        .cta-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            background: var(--primary);
+            color: rgb(255, 255, 255);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .contact-btn:hover {
+            background: #0011ff;
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(13, 110, 156, 0.3);
+        }
+
+        .contact-btn.github {
+            background: #000000;
+        }
+        .contact-btn.github:hover {
+            background: #000000;
+        }
+
+        .contact-btn.email {
+            background: var(--success);
+        }
+        .contact-btn.email:hover {
+            background: #ff0000;
+        }
+
+        .disclaimer {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            margin-top: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .subtitle { font-size: 1.1rem; }
+            h2 { font-size: 1.5rem; }
+            .distro-list { grid-template-columns: 1fr; }
+            .contact-links { flex-direction: column; align-items: center; }
+            .contact-btn { width: 250px; justify-content: center; }
+        }
+
+        /* Añade esto en tu CSS existente */
+        .distro-item-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            padding: 15px;
+            background: #757575;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+        }
+
+        .distro-item-link:hover {
+            background: #838383;
+            transform: translateX(5px);
+            text-decoration: none;
+        }
+
+        .distro-item-link i.fa-external-link-alt {
+            margin-left: auto; /* Empuja el icono a la derecha */
+            opacity: 0.6;
+        }
+    </style>
+    <script src="enlace-distro.js"></script>
+    <script src="convertir-enlace.js"></script>
+</head>
+<body>
+    <header>
+        <h1><i class="fas fa-penguin"></i> Guía de Distros Linux</h1>
+        <p class="subtitle">Basada en mi experiencia personal probando +10 distribuciones. Encuentra la que mejor se adapte a tu perfil de usuario.</p>
+        <div style="margin-top: 1.5rem;">
+            <span class="category-tag tag-beginner">Para Principiantes</span>
+            <span class="category-tag tag-advanced">Para Avanzados</span>
+            <span class="category-tag tag-gaming">Para Gaming</span>
+            <span class="category-tag tag-security">Para Seguridad</span>
+        </div>
+    </header>
+
+    <main>
+        <div class="distro-section">
+            <h2><i class="fas fa-shield-alt"></i> Si la seguridad es tu prioridad</h2>
+            <p>Distribuciones enfocadas en privacidad, seguridad por diseño y entornos aislados.</p>
+            <ul class="distro-list">
+                <li class="distro-item"><i class="fas fa-cube"></i> <strong>Qubes OS</strong> <span class="category-tag tag-security">Avanzado</span></li>
+                <li class="distro-item"><i class="fab fa-fedora"></i> <strong>Fedora Workstation</strong></li>
+                <li class="distro-item"><i class="fas fa-mountain"></i> <strong>Alpine Linux</strong></li>
+            </ul>
+            <div class="highlight-box">
+                <strong><i class="fas fa-lightbulb"></i> Recomendación personal:</strong> Para la mayoría de usuarios, Fedora o Alpine son más accesibles. Qubes OS es para conocimientos avanzados.
+            </div>
+        </div>
+
+        <div class="distro-section">
+            <h2><i class="fas fa-laugh-beam"></i> Buscando facilidad de uso</h2>
+            <p>Distros que "simplemente funcionan", ideales para comenzar o para un uso diario sin complicaciones.</p>
+            <ul class="distro-list">
+                <li class="distro-item"><i class="fab fa-ubuntu"></i> <strong>Ubuntu</strong></li>
+                <li class="distro-item"><i class="fas fa-leaf"></i> <strong>Linux Mint</strong></li>
+                <li class="distro-item"><i class="fas fa-gem"></i> <strong>Zorin OS</strong></li>
+                <li class="distro-item"><i class="fas fa-desktop"></i> <strong>Kubuntu</strong></li>
+                <li class="distro-item"><i class="fas fa-rocket"></i> <strong>Pop!_OS</strong></li>
+            </ul>
+        </div>
+
+        <div class="distro-section">
+            <h2><i class="fas fa-sliders-h"></i> Quieres control y personalización total</h2>
+            <p>El ecosistema Arch Linux es tu reino. Aprende, configura y haz que el sistema sea verdaderamente tuyo.</p>
+            <ul class="distro-list">
+                <li class="distro-item"><i class="fas fa-crown"></i> <strong>Arch Linux</strong> <span class="category-tag tag-advanced">La reina</span></li>
+                <li class="distro-item"><i class="fab fa-mandalorian"></i> <strong>Manjaro</strong></li>
+                <li class="distro-item"><i class="fas fa-bolt"></i> <strong>CachyOS</strong></li>
+                <li class="distro-item"><i class="fas fa-dragon"></i> <strong>Garuda Linux</strong></li>
+                <li class="distro-item"><i class="fas fa-compass"></i> <strong>EndeavourOS</strong></li>
+            </ul>
+        </div>
+
+        <div class="distro-section">
+            <h2><i class="fas fa-gamepad"></i> Enfocado en gaming y rendimiento</h2>
+            <p>Optimizadas con drivers, kernels y configuraciones para exprimir tus FPS al máximo.</p>
+            <ul class="distro-list">
+                <li class="distro-item"><i class="fas fa-bolt"></i> <strong>CachyOS</strong> <span class="category-tag tag-gaming">Top Rendimiento</span></li>
+                <li class="distro-item"><i class="fab fa-mandalorian"></i> <strong>Manjaro</strong></li>
+                <li class="distro-item"><i class="fas fa-fire"></i> <strong>Pop!_OS</strong></li>
+                <li class="distro-item"><i class="fas fa-ghost"></i> <strong>Bazzite</strong> (para Steam Deck/PC)</li>
+            </ul>
+        </div>
+
+        <div class="distro-section">
+            <h2><i class="fas fa-comment-dots"></i> Análisis en detalle y experiencia personal</h2>
+            <p class="author-note">Esta sección está basada únicamente en mi experiencia personal. ¡Tu opinión puede ser distinta y eso es lo bueno!</p>
+
+            <h3>Ubuntu <span class="category-tag tag-beginner">Principiante</span></h3>
+            <p>El indiscutible para comenzar. A pesar de las críticas por Snap, cumple su propósito: <strong>"Simplemente Funciona"</strong>. En mi opinión, la mejor distro para dar los primeros pasos.</p>
+
+            <h3>Linux Mint <span class="category-tag tag-beginner">Principiante</span></h3>
+            <p>El gran rival. Su enfoque tradicional (sin Snap por defecto) es un acierto. Sin embargo, en mis pruebas tuve <strong>más problemas ocasionales con APT</strong> que en Ubuntu. Sigue siendo una opción excelente, especialmente si vienes de Windows.</p>
+
+            <h3>Arch Linux <span class="category-tag tag-advanced">Avanzado</span></h3>
+            <p><strong>La reina indiscutible.</strong> La sensación de control, el AUR y la filosofía KISS la hacen única. Mi favorita personal. No es para todos, pero si buscas aprender y tener el control absoluto, es el camino.</p>
+
+            <h3>Manjaro & CachyOS <span class="category-tag tag-gaming">Gaming</span></h3>
+            <p>Para gaming, mi top 2. <strong>Manjaro</strong> me dio la <strong>mejor experiencia de usuario</strong> general. <strong>CachyOS</strong> está optimizada al extremo para FPS. Un dato: en Latam, con internet inestable, Manjaro puede ser más práctica y su rendimiento es sorprendentemente bueno, a veces superando a CachyOS.</p>
+
+            <div class="highlight-box">
+                <strong><i class="fas fa-exclamation-triangle"></i> Nota sobre NVIDIA:</strong> Si tienes una GPU NVIDIA, ten cuidado con EndeavourOS. En mi experiencia, Arch puro, Manjaro o Pop!_OS dan menos problemas con los drivers propietarios.
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <h3 class="cta-title">¿Concuerdas con mi análisis? ¿Tienes una experiencia distinta?</h3>
+        <p>Esta guía está viva. Quiero mejorarla con la comunidad. ¡Hablemos!</p>
+
+        <div class="contact-links">
+            <a href="https://github.com/ricecoder61-Ctrl" class="contact-btn github" target="_blank">
+                <i class="fab fa-github"></i> Ver el código en GitHub
+            </a>
+            <a href="https://www.reddit.com/r/linux/" class="contact-btn" target="_blank">
+                <i class="fab fa-reddit"></i> Discutir en Reddit
+            </a>
+            <a href="mailto:ricecoder61@gmail.com" class="contact-btn email">
+                <i class="fas fa-envelope"></i> Enviar feedback por email
+            </a>
+        </div>
+
+        <p class="disclaimer">
+            <i class="fas fa-info-circle"></i> Esta guía se actualizó por última vez en Enero de 2026. Creada por el usuario ricecoder61-Ctrl, es un proyecto personal de aprendizaje. El mundo Linux cambia rápido, ¡siempre verifica la información oficial!
+        </p>
+    </footer>
+
+    <script>
+        // Pequeño script para interactividad básica
+        document.addEventListener('DOMContentLoaded', function() {
+            const distroItems = document.querySelectorAll('.distro-item');
+            distroItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const distroName = this.querySelector('strong').textContent;
+                    alert(`¡Buena elección! "${distroName}" es una gran distro. Te animo a investigar más en su web oficial.`);
+                });
+            });
+
+            // Cambia el email por el tuyo ANTES de publicar
+            const emailBtn = document.querySelector('a[href^="mailto:"]');
+            if(emailBtn && emailBtn.getAttribute('href').includes('ejemplo.com')) {
+                emailBtn.href = "mailto:ricecoder61@gmail.com"
+                console.log("✅ Email del botón actualizado a tu correo.");
+            }
+        });
+    </script>
+</body>
+</html>
